@@ -1,4 +1,9 @@
-const API_URL = 'https://api.green-api.com';
+const DEFAULT_API_URL = 'https://api.green-api.com';
+
+function apiUrls(idInstance) {
+  const own = `https://${idInstance.slice(0, 4)}.api.green-api.com`;
+  return [own, DEFAULT_API_URL];
+}
 
 const field = (id) => document.getElementById(id);
 const responseField = field('response');
@@ -57,7 +62,7 @@ function fileNameFromUrl(url) {
 
 async function callApi(method, body) {
   const { idInstance, apiTokenInstance } = getCredentials();
-  const url = `${API_URL}/waInstance${idInstance}/${method}/${apiTokenInstance}`;
+  const path = `/waInstance${idInstance}/${method}/${apiTokenInstance}`;
 
   const options = body
     ? {
@@ -67,7 +72,15 @@ async function callApi(method, body) {
       }
     : { method: 'GET' };
 
-  const response = await fetch(url, options);
+  const [ownUrl, defaultUrl] = apiUrls(idInstance);
+
+  let response;
+  try {
+    response = await fetch(ownUrl + path, options);
+  } catch {
+    response = await fetch(defaultUrl + path, options);
+  }
+
   const text = await response.text();
 
   let data;
