@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GREEN-API: тестовая страница</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="controls">
+      <div class="group">
+        <input id="idInstance" type="text" placeholder="idInstance" autocomplete="off" inputmode="numeric">
+        <input id="apiTokenInstance" type="password" placeholder="ApiTokenInstance" autocomplete="off">
+      </div>
+
+      <div class="group">
+        <button id="getSettings" type="button">getSettings</button>
+        <button id="getStateInstance" type="button">getStateInstance</button>
+      </div>
+
+      <div class="group">
+        <input id="messagePhone" type="tel" placeholder="77771234567" autocomplete="off">
+        <textarea id="messageText" rows="3" placeholder="Hello World!"></textarea>
+        <button id="sendMessage" type="button">sendMessage</button>
+      </div>
+
+      <div class="group">
+        <input id="filePhone" type="tel" placeholder="77771234567" autocomplete="off">
+        <input id="fileUrl" type="url" placeholder="https://my.site.com/img/horse.png" autocomplete="off">
+        <button id="sendFileByUrl" type="button">sendFileByUrl</button>
+      </div>
+    </section>
+
+    <section class="result">
+      <label for="response">Ответ:</label>
+      <textarea id="response" readonly spellcheck="false"></textarea>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
